@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>Mapa de Wayra</title>
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.css">
+  <style>
+    body { margin: 0; font: 14px system-ui, sans-serif; background: #f1eef6; color: #17131f; }
+    #map { position: absolute; inset: 0; }
+    #status { position: absolute; top: 48%; left: 50%; translate: -50% -50%; width: max-content; max-width: 70%; padding: 12px; border-radius: 10px; background: white; text-align: center; }
+    .wayra-marker { display: grid; place-items: center; width: 34px; height: 34px; border: 2px solid white; border-radius: 50%; background: #ede9fe; color: #6d28d9; font-size: 17px; box-shadow: 0 2px 7px #172f3540; }
+    button.wayra-marker { cursor: pointer; }
+    .wayra-marker.position, .wayra-marker.vehicle { width: 18px; height: 18px; background: #6d28d9; }
+    .wayra-marker.vehicle { background: #e37153; }
+    [data-theme="dark"] body { background: #131118; color: #f6f3fa; }
+    [data-theme="dark"] #status, [data-theme="dark"] .maplibregl-ctrl-group { background: #1b1822; }
+    [data-theme="dark"] .maplibregl-ctrl-group button span { filter: invert(1); }
+    [data-theme="dark"] .wayra-marker { border-color: #1b1822; background: #33284d; }
+    [data-theme="dark"] .wayra-marker svg { color: #c4b5fd; }
+    [data-theme="dark"] .wayra-marker.position { background: #a78bfa; }
+    [data-theme="dark"] .wayra-marker.vehicle { background: #e37153; }
+  </style>
+  <script src="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.js"></script>
+  <script type="module" src="./map.mjs"></script>
+</head>
+<body>
+  <div id="map" aria-label="Mapa interactivo de Cochabamba"></div>
+  <div id="status" role="status">Cargando mapa…</div>
+</body>
+</html>

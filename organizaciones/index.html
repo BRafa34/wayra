@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Organizaciones · Wayra</title>
+  <link rel="stylesheet" href="/organizaciones/portal.css">
+  <script type="module" src="/organizaciones/solicitud.js"></script>
+</head>
+<body>
+  <header class="portal-header">
+    <nav class="portal-width" aria-label="Navegación del portal">
+      <a class="portal-brand" href="/organizaciones"><span class="brand-mark" aria-hidden="true"><svg class="wayra-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/wayra-map/iconos.svg#marca"/></svg></span>Wayra</a>
+      <div class="portal-nav-links">
+        <a href="/organizaciones/mis-solicitudes">Mis solicitudes</a>
+        <a href="/">Ir a Wayra <svg class="wayra-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/wayra-map/iconos.svg#externo"/></svg></a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="portal-width">
+    <section id="portal-inicio" aria-labelledby="portal-titulo">
+      <div class="portal-hero">
+        <div class="hero-copy">
+          <h1 id="portal-titulo">Portal de <span>organizaciones</span></h1>
+          <p>Solicita el alta de tu organización de transporte en Wayra y sigue el estado de tu solicitud.</p>
+          <div class="portal-buttons">
+            <a href="/organizaciones?solicitar=1" class="button button-primary">Solicitar alta <svg class="wayra-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/wayra-map/iconos.svg#flecha"/></svg></a>
+            <a href="/organizaciones/mis-solicitudes" class="button button-secondary">Mis solicitudes</a>
+          </div>
+          <noscript><p>Activa JavaScript para completar la solicitud.</p></noscript>
+        </div>
+        <figure class="hero-map">
+          <img src="/cochabamba-plaza-colon-map.png" alt="" width="1313" height="710">
+          <figcaption><span class="map-pin" aria-hidden="true"><svg class="wayra-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/wayra-map/iconos.svg#general"/></svg></span><span><strong>Plaza Colón</strong><small>Cochabamba</small></span></figcaption>
+        </figure>
+      </div>
+      <section class="portal-process" aria-labelledby="proceso-titulo">
+        <h2 id="proceso-titulo">Cómo funciona el alta</h2>
+        <ol>
+          <li><strong>Envía la solicitud</strong><p>Indica el contacto y las líneas que gestiona tu organización.</p></li>
+          <li><strong>Consulta la revisión</strong><p>En Mis solicitudes verás la decisión de Wayra y cualquier corrección solicitada.</p></li>
+          <li><strong>Habilitación del representante</strong><p>Tras aprobar el folio, Wayra puede habilitar a tu cuenta como administradora de la organización.</p></li>
+        </ol>
+      </section>
+    </section>
+
+    <section id="portal-carga" class="panel portal-state" aria-labelledby="carga-titulo" hidden>
+      <h1 id="carga-titulo">Solicitud de alta</h1>
+      <p id="portal-estado" role="status">Verificando sesión…</p>
+      <button id="reintentar-sesion" class="button button-secondary" type="button" hidden>Volver a intentar</button>
+    </section>
+
+    <section id="portal-solicitud" aria-labelledby="solicitud-titulo" hidden>
+      <a class="portal-back" href="/organizaciones"><svg class="wayra-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/wayra-map/iconos.svg#volver"/></svg> Volver al portal</a>
+      <header class="page-heading">
+        <div>
+          <h1 id="solicitud-titulo" tabindex="-1">Solicitud de alta</h1>
+          <p>Completa los datos que usará Wayra para revisar tu solicitud.</p>
+        </div>
+      </header>
+      <p id="borrador-aviso" class="notice" role="status" hidden></p>
+
+      <div class="application-layout">
+        <form id="solicitud-form" class="panel application-form" method="post" autocomplete="off" novalidate>
+          <fieldset id="solicitud-campos" aria-label="Datos de la solicitud">
+            <section class="application-section" aria-labelledby="organizacion-titulo">
+              <h2 id="organizacion-titulo"><span class="portal-section-icon"><svg class="wayra-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/wayra-map/iconos.svg#edificio"/></svg></span>Organización</h2>
+              <label for="nombre-organizacion">Nombre de la organización</label>
+              <input id="nombre-organizacion" name="nombreOrganizacion" aria-describedby="nombre-error" required>
+              <p id="nombre-error" class="field-error" aria-live="polite"></p>
+            </section>
+
+            <section class="application-section" aria-labelledby="contacto-titulo">
+              <h2 id="contacto-titulo"><span class="portal-section-icon"><svg class="wayra-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/wayra-map/iconos.svg#perfil"/></svg></span>Representante y contacto</h2>
+              <div class="contact-fields">
+                <dl class="representative">
+                  <dt>Representante</dt>
+                  <dd id="representante"></dd>
+                </dl>
+                <div>
+                  <label for="correo-contacto">Correo de contacto</label>
+                  <input id="correo-contacto" name="correoContacto" type="email" aria-describedby="correo-error" required>
+                  <p id="correo-error" class="field-error" aria-live="polite"></p>
+                </div>
+              </div>
+            </section>
+
+            <section class="application-section" aria-labelledby="lineas-titulo">
+              <h2 id="lineas-titulo"><span class="portal-section-icon"><svg class="wayra-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/wayra-map/iconos.svg#trufi"/></svg></span>Líneas declaradas</h2>
+              <p id="lineas-ayuda">Ingresa el código o nombre de cada línea que gestiona tu organización.</p>
+              <div id="lineas"></div>
+              <p id="lineas-error" class="field-error" aria-live="polite"></p>
+              <div class="line-actions">
+                <button id="agregar-linea" class="button button-secondary" type="button" aria-describedby="lineas-error"><svg class="wayra-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/wayra-map/iconos.svg#mas"/></svg> Agregar línea</button>
+                <p id="lineas-contador" class="request-meta" aria-live="polite"></p>
+              </div>
+            </section>
+          </fieldset>
+
+          <p id="solicitud-error" class="notice error" role="alert" hidden></p>
+          <div class="portal-actions">
+            <button id="enviar-solicitud" class="button button-primary" type="submit">Enviar solicitud</button>
+            <span id="envio-estado" class="visually-hidden" role="status"></span>
+          </div>
+        </form>
+        <aside class="panel application-aside" aria-labelledby="envio-titulo">
+          <span class="status-chip" data-state="pendiente">Pendiente de revisión</span>
+          <h2 id="envio-titulo"><span class="portal-section-icon"><svg class="wayra-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/wayra-map/iconos.svg#documento"/></svg></span>Después de enviar</h2>
+          <p>Recibirás un folio para consultar la decisión de Wayra en <a href="/organizaciones/mis-solicitudes">Mis solicitudes</a>.</p>
+          <p>Las líneas que indiques aquí forman parte de la revisión. El catálogo operativo se gestiona por separado.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="portal-confirmacion" class="panel confirmation" aria-labelledby="confirmacion-titulo" hidden>
+      <span class="confirmation-mark" aria-hidden="true">✓</span>
+      <h1 id="confirmacion-titulo" tabindex="-1">Solicitud recibida</h1>
+      <p>Ya puedes consultar el estado de tu solicitud con este folio.</p>
+      <dl>
+        <div><dt>Número de solicitud</dt><dd id="numero-solicitud"></dd></div>
+        <div><dt>Estado</dt><dd><span class="status-chip" data-state="pendiente">Pendiente de revisión</span></dd></div>
+      </dl>
+      <div class="portal-buttons">
+        <a href="/organizaciones/mis-solicitudes" class="button button-primary">Ver mis solicitudes</a>
+        <a href="/organizaciones" class="button button-secondary">Volver al portal</a>
+      </div>
+    </section>
+  </main>
+
+  <template id="fila-linea">
+    <div class="line-row">
+      <div class="line-field">
+        <label></label>
+        <input name="lineas" required>
+        <p class="field-error" aria-live="polite"></p>
+      </div>
+      <button class="button button-secondary remove-line" type="button"><svg class="wayra-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/wayra-map/iconos.svg#papelera"/></svg>Quitar</button>
+    </div>
+  </template>
+</body>
+</html>

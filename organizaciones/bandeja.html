@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solicitudes de organización · Wayra</title>
+  <link rel="stylesheet" href="/organizaciones/portal.css">
+  <script type="module" src="/organizaciones/bandeja.js"></script>
+</head>
+<body>
+  <header class="portal-header">
+    <nav class="portal-width" aria-label="Navegación del portal">
+      <a class="portal-brand" href="/organizaciones"><span class="brand-mark" aria-hidden="true"><svg class="wayra-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/wayra-map/iconos.svg#marca"/></svg></span>Wayra</a>
+      <div class="portal-nav-links">
+        <a href="/organizaciones">Portal de organizaciones</a>
+        <a href="/">Ir a Wayra <svg class="wayra-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/wayra-map/iconos.svg#externo"/></svg></a>
+      </div>
+    </nav>
+  </header>
+  <main class="portal-width">
+    <a class="portal-back" href="/organizaciones"><svg class="wayra-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/wayra-map/iconos.svg#volver"/></svg> Volver al portal</a>
+    <header class="page-heading">
+      <div>
+        <h1 id="bandeja-titulo">Solicitudes de organización</h1>
+        <p id="bandeja-intro" hidden></p>
+      </div>
+      <a id="nueva-solicitud" class="button button-primary" href="/organizaciones?solicitar=1" hidden><svg class="wayra-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/wayra-map/iconos.svg#mas"/></svg> Nueva solicitud</a>
+    </header>
+    <p id="bandeja-estado" class="notice" role="status">Cargando solicitudes…</p>
+    <a id="bandeja-reintentar" class="button button-secondary" href="" hidden>Volver a intentar</a>
+    <noscript><p>Activa JavaScript para consultar las solicitudes.</p></noscript>
+
+    <div id="bandeja" class="review-layout" hidden>
+      <section class="review-queue" aria-label="Listado de solicitudes">
+        <nav id="filtros" class="review-tabs" aria-label="Filtrar solicitudes" hidden>
+          <a href="/organizaciones/revision" id="pendientes">Pendientes</a>
+          <a href="/organizaciones/revision?vista=revisadas" id="revisadas">Revisadas</a>
+        </nav>
+        <p id="bandeja-vacia" class="empty-state" hidden></p>
+        <ul id="lista-solicitudes" class="request-list"></ul>
+      </section>
+
+      <div id="sin-detalle" class="panel review-placeholder" hidden>
+        <h2>Selecciona un folio</h2>
+        <p>Abre una solicitud para ver sus datos, registrar una decisión o consultar el historial.</p>
+      </div>
+
+      <section id="detalle-solicitud" class="panel review-detail" aria-labelledby="detalle-titulo" hidden>
+        <header class="review-detail-heading">
+          <a class="back-to-queue" href="#filtros"><svg class="wayra-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/wayra-map/iconos.svg#arriba"/></svg> Volver a la lista</a>
+          <p id="detalle-folio" class="request-meta"></p>
+          <div>
+            <h2 id="detalle-titulo" tabindex="-1"></h2>
+            <p id="detalle-estado" class="status-chip"></p>
+          </div>
+        </header>
+        <div class="review-data">
+          <section aria-labelledby="datos-titulo">
+            <h3 id="datos-titulo"><span class="portal-section-icon"><svg class="wayra-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/wayra-map/iconos.svg#telefono"/></svg></span>Datos de contacto</h3>
+            <dl id="detalle-datos"></dl>
+          </section>
+          <section aria-labelledby="declaradas-titulo">
+            <h3 id="declaradas-titulo"><span class="portal-section-icon"><svg class="wayra-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/wayra-map/iconos.svg#trufi"/></svg></span>Líneas declaradas</h3>
+            <ul id="detalle-lineas" class="declared-lines"></ul>
+          </section>
+        </div>
+
+        <section class="review-history" aria-labelledby="historial-titulo">
+          <h3 id="historial-titulo"><span class="portal-section-icon"><svg class="wayra-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/wayra-map/iconos.svg#viajes"/></svg></span>Historial de revisión</h3>
+          <p id="historial-vacio">Aún no hay decisiones registradas.</p>
+          <ol id="historial" class="timeline"></ol>
+        </section>
+
+        <form id="revision-form" class="review-action" hidden>
+          <fieldset id="revision-campos">
+            <legend>Registrar decisión</legend>
+            <div>
+              <label for="decision">Decisión</label>
+              <select id="decision" name="decision" required>
+                <option value="">Selecciona una decisión</option>
+                <option value="aprobada">Aprobar</option>
+                <option value="correccion">Pedir correcciones</option>
+                <option value="rechazada">Rechazar</option>
+              </select>
+            </div>
+            <div>
+              <label id="motivo-etiqueta" for="motivo">Motivo (opcional)</label>
+              <textarea id="motivo" name="detalle" rows="4" maxlength="1000" aria-describedby="motivo-ayuda"></textarea>
+              <p id="motivo-ayuda" class="request-meta">La nota será visible para el representante.</p>
+            </div>
+            <button id="guardar-revision" type="submit" class="button button-primary">Registrar decisión</button>
+          </fieldset>
+        </form>
+        <section id="habilitacion" class="review-action review-activation" aria-labelledby="habilitacion-titulo" hidden>
+          <h3 id="habilitacion-titulo"><span class="portal-section-icon"><svg class="wayra-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/wayra-map/iconos.svg#seguridad"/></svg></span>Primer administrador</h3>
+          <p id="habilitacion-estado"></p>
+          <button id="habilitar-organizacion" type="button" class="button button-primary" hidden>Habilitar al representante</button>
+        </section>
+        <p id="revision-error" class="notice error" role="alert" hidden></p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
